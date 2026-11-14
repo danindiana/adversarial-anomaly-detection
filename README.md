@@ -228,7 +228,7 @@ For 30 annotated papers across adversarial ML, robust statistics, multichannel d
 - Grimes, D. R. (2016). On the viability of conspiratorial beliefs. *PLOS ONE* 11(1), with correction.
 - Ker, A. D., Pevný, T., Kodovský, J., & Fridrich, J. (2008). The square root law of steganographic capacity. *MM&Sec*.
 - Li, T.-P., & Ma, Y.-Q. (1983). Analysis methods for results in gamma-ray astronomy. *ApJ* 272.
-- Lomas, T., Case, B., & Masters, M. P. (2024). The cryptoterrestrial hypothesis: A case for scientific openness to a concealed earthly explanation for Unidentified Anomalous Phenomena. *Philosophy and Cosmology* 33. [PDF](https://static.foxnews.com/foxnews.com/content/uploads/2024/06/ThecryptoterrestrialhypothesisLomasetal.J2024.pdf). The authors present it as a hypothesis deserving openness, not one they consider likely.
+- Lomas, T., Case, B., & Masters, M. P. (2024). The cryptoterrestrial hypothesis: A case for scientific openness to a concealed earthly explanation for Unidentified Anomalous Phenomena. *Philosophy and Cosmology* 33, 67–122. [doi:10.29202/phil-cosm/33/3](https://doi.org/10.29202/phil-cosm/33/3) · [PDF](https://static.foxnews.com/foxnews.com/content/uploads/2024/06/ThecryptoterrestrialhypothesisLomasetal.J2024.pdf). The authors present it as a hypothesis deserving openness, not one they consider likely.
 
 ## Citation
 
