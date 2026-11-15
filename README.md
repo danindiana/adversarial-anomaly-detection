@@ -21,7 +21,7 @@
 
 A reproducible research project on ON/OFF anomaly detection when an adaptive actor can shrink its footprint, contaminate the observer's controls, exploit correlated background noise, and respond strategically to the observer's test design. Presented as **"Hiding in the Noise"** at the AI InTheRock Local AI Showcase, North Little Rock, November 2026.
 
-> **Status:** research prototype. **All data are synthetic.** Nothing here is evidence that any hidden or concealed population exists. The framework describes what evidence would have to look like for such a hypothesis to become distinguishable from ordinary processes.
+> **Status:** research prototype. **All data in this repository are synthetic:** the framework is verified against synthetic benchmarks, and reproducible is not the same as validated. The talk adds one illustrative real-data audit (U.S. population records, in [danindiana/pop_analysis](https://github.com/danindiana/pop_analysis)), which is a consistency check, not a test of the hider model. Performance against real adversaries has not been demonstrated. Nothing here is evidence that any hidden or concealed population exists. The framework describes what evidence would have to look like for such a hypothesis to become distinguishable from ordinary processes.
 
 ## Quickstart (Ubuntu 24.04 LTS)
 

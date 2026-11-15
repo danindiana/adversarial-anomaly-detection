@@ -26,7 +26,7 @@ Each of 200 draws samples 200 sentences per author (175 for the notes-only check
 | Graph Entropy | Σᵢ H(dᵢ· / Σₖ dᵢₖ) (paper eqs. 28–30) | how evenly spread the sentences are |
 | MST Dispersion | total edge length of the minimum spanning tree | how far apart the clusters are |
 | Added ground | Vendi(A₁ ∪ B) − Vendi(A₁ ∪ A₂), as % of Vendi(A₁ ∪ A₂) | what the other model adds beyond more of the same model |
-| Author AUC | 5-fold cross-validated logistic classifier guessing the author | 0.5 = can't tell them apart |
+| Author AUC | 5-fold cross-validated logistic classifier guessing the author; AUC is the chance a random sentence by B scores above a random sentence by A (a ranking measure, not classification accuracy) | 0.5 = can't tell them apart |
 | MST mixing | share of MST edges joining the two authors ÷ its value under random labels (Friedman–Rafsky) | 1 = fully mixed, 0 = fully separate |
 
 The **null check** splits one author's sentences into two random halves. A sound instrument should report no added ground, a mixing ratio near 1 and an AUC near 0.5, and it does.
@@ -56,6 +56,8 @@ From `results/summary.txt`; 95% intervals over draws are in brackets.
 
 - This is text the models wrote in **this project**, in different roles (builder vs. checker, technical notes vs. slides). It is not a measurement of their training knowledge.
 - Genre is a confound: the slides are lay explanations. The notes-only row shows how much of the separation it accounts for.
+- Role is the bigger confound. A bag-of-words embedding separates builder vocabulary from auditor vocabulary easily, so AUC, MST mixing and added Vendi ground all measure the diversity of the *text each model produced in its role*. None of them shows that the models hold different knowledge or that their errors are independent.
+- The clean follow-up is a role swap: Claude builds and ChatGPT reviews, on matched problems, scoring distinct errors found, shared errors and independently verified fixes. Until then the stronger evidence for the two-model workflow is the record of concrete errors caught (see the top-level README).
 - `adfraud/README.md` and `adfraud/criteo/README.md` were written by Claude but incorporate material from ChatGPT's drafts, which should make the two look more alike, not less.
 - LSA captures shared vocabulary and topic, not meaning. The paper warns that results depend on the embedding model, so a MiniLM rerun is the obvious next check.
 
