@@ -122,6 +122,7 @@ covariance/           Covariance stage, v1.4.0 → v1.4.2 (protected / known-Σ 
 adfraud/              Application: advertising measurement and ad fraud (case study, figures, literature)
 adfraud/criteo/       First real-data test: Criteo uplift v2.1 pipeline, anchor figures, synthetic smoke test
 independent-checks/   Scripts used to independently re-run and probe each release
+experiments/          model-overlap: how much ChatGPT's and Claude's contributions overlap (EmbDivBench measures)
 SHOWCASE.md           Live-demo framing and collaboration asks
 assets/logo.svg       Project logo
 setup.sh              One-shot setup and verification script (Ubuntu 24.04)
@@ -221,7 +222,7 @@ The framework is meant for aggregate, infrastructure-level analysis. Applied to 
 
 ## References
 
-For 30 annotated papers across adversarial ML, robust statistics, multichannel detection, information hiding, sensor fusion and imperfect detection, see [docs/additional-reading.md](docs/additional-reading.md).
+For 31 annotated papers across adversarial ML, robust statistics, multichannel detection, information hiding, sensor fusion and imperfect detection, see [docs/additional-reading.md](docs/additional-reading.md).
 
 - Cachin, C. (1998). An information-theoretic model for steganography. *Information Hiding*, LNCS 1525.
 - Ćirković, M. M., Sandberg, A., & Bostrom, N. (2010). Anthropic shadow. *Risk Analysis* 30(10).

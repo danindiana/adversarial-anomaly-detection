@@ -146,6 +146,10 @@ Behavior estimated under one policy need not hold when the policy changes: "the 
 `policy-response`
 Indicators degrade when the people being measured have incentives to respond to them; a conceptual companion to the randomized-observation and adaptation results.
 
+**31. Su, C., Wegmann, A., Ploeger, E., & Nguyen, D. (2026). Measuring data diversity with embeddings: A taxonomy and benchmark for diversity measures.** *EMNLP 2026*, 11241–11271. [Anthology](https://aclanthology.org/2026.emnlp-main.489/) · [Code](https://github.com/nlpsoc/EmbDivBench)
+`multi-model` `measurement`
+Benchmarks 21 embedding-based diversity measures on variety, balance and disparity; finds the popular mean pairwise distance weak and Graph Entropy best overall. Used in `experiments/model-overlap/` to measure how much ChatGPT's and Claude's contributions to this project overlap.
+
 ---
 
 *Selection and first-draft annotations by ChatGPT; links checked and cleaned, and annotations edited, by Claude.*

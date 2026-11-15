@@ -1,0 +1,572 @@
+Removed all compiled Python files (.pyc and pycache) from the package and regenerated SHA-256 manifest.
+Restored hider choice of signal magnitude s, including ceasing activity, instead of fixing it to 20.
+Added control-mean shifts, balanced spread injection, and mixed shift-and-spread attacks under a hard control-reach budget.
+Added honest simultaneous-control observation policies using empirical standard deviation, empirically calibrated MAD, protected externally specified scale, and physics-only counting variance.
+Excluded policies failing a predeclared null false-alarm tolerance from equilibrium optimization; retains them in sensitivity output for diagnostics.
+Switched to synthetic follower/leader utilities that distinguish hider benefit, detection risk, attack cost, missed active-signal harm, false alarms, and measurement cost.
+Reproduced the two-control balanced-spread prediction-interval attack independently under its own fixed-observation sampling frame.
+Added a restricted identifiability proposition and corrected the overstatement that no pre-contact baseline implies only physics-calculated calibration can identify a signal.
+Kept v1.0/v1.1/v1.2 source and notes as historical artifacts, without stale bytecode.
+Caution: Synthetic equilibria are illustrative; no observations of nonhuman beings or their technologies are used.
+Retains all legacy v1.3 source and output files under legacy/.
+Adds equal-means omnibus chi-square test on all selected ON/OFF channels.
+Adds Bonferroni combined directional/omnibus test with total nominal alpha=0.01.
+Adds protected-scale and physics-only variants; size-invalid physics-only policies excluded.
+Re-solves the 24-policy/45-action Stackelberg equilibrium across tau in {0,3,10}.
+Documents distinction between structural equal-means contrast and full exchangeability.
+Updates conclusion to footprint suppression / no-spoof response within synthetic cost model.
+Removes compiled bytecode; manifest regenerated from clean source and results.
+Retitled the methods note around reach-limited contamination in ON/OFF detection; extraterrestrial premises moved to motivation only.
+Clarified that the Gaussian omnibus equal-means test probes one consequence of exchangeability, not full exchangeability.
+Refined the uncontaminated signal grid to 0.5 increments below 10; retained a smaller contamination-signal grid for tractability.
+Re-solved the default Stackelberg game: best responses are s=3.5, 5, and 15 at tau=0,3,10, all with r=0.
+Added a 27-setting utility sweep over activity-benefit scale, detection penalty, and benefit curvature at each tau.
+Added regime classification: abstain / suppress / operate uncontaminated / contaminate.
+Downgraded “footprint suppression” from a general conclusion to a utility-sensitive regime; suppression dominates low/moderate heterogeneity but not tau=10.
+Preserved v1.3.1 and earlier outputs for historical comparison.
+Package excludes Python bytecode and cache directories.
+Unified signal grids across contaminated and uncontaminated attacks.
+Added default-utility contamination-cost sweep at reach costs 0, 0.005, 0.01, 0.02 per control; spread cost remains 2x reach cost.
+Added cost-free contamination willingness-to-pay by observer policy.
+Replaced the v1.3.2 “rare contamination” headline with a cost-sensitive interpretation.
+Retained the equal-means / exchangeability qualification explicitly.
+Reduced v1.3.3 Monte Carlo cells to 10,000 draws to accommodate the expanded symmetric attack grid.
+No .pyc or pycache artifacts are packaged.
+Closing maintenance patch for the v1.3 series.
+No change to the underlying Monte Carlo game or verified v1.3.3 statistical outputs.
+Added a symmetric interpretation layer to contaminationwtp: sizevalid, grid-ceiling flag, and interpretation text.
+Marked empirical-SD WTP values whose best contaminated strategy hits s=30 as lower bounds.
+Marked positive-tau physics-only policies size-invalid and excluded them from design comparison.
+Added robustnessefficiencyfrontierv134.csv, the Pareto frontier between best uncontaminated hider utility and contamination WTP over size-valid pure observer policies.
+Updated the closing claim to state the efficiency–robustness tradeoff explicitly.
+Added verifyreportingv134.py, closing the reproducibility gap in v1.3.4.
+Canonicalized the packaged v1.3.4 reporting CSVs to the deterministic postprocessor output.
+Replaced interpretation of the pure-policy frontier with an exact mixed-commitment LP frontier.
+Added explicit expected-control budgets K = 4, 6, 8 and reported expected measurement effort.
+Confirmed the zero-WTP mixed commitments improve the pure omnibus endpoint for tau = 0, 3, 10.
+No Monte Carlo model changes relative to v1.3.3; v1.3.5 operates on the already verified payoff table.
+Dependency-only closure patch for the v1.3 series.
+Added pandas>=2.0 to requirements.txt because verifymodelsv135.py imports pandas.
+No statistical model, strategy grid, utility, result table, or interpretation was changed.
+v1.3.5 reporting and mixed-frontier outputs remain canonical.
+Status: Synthetic and hypothetical mathematical methods paper; no claims of an actual concealed population.
+Version: 1.3.0 Date: 2026-11-01 Reproducibility: python verifymodelsv13.py --output-dir .
+All experiment parameters and costs are in the script.
+An original philosophical scenario posits a persistent concealed population sharing the terrestrial environment while avoiding overt involvement in human political life.
+Such premises supply an adversarial-detection motivation, not evidence.
+Earlier versions formalized report-background ambiguity, concealment costs, controls, between-control heterogeneity, randomized coverage, and observer loss under model misspecification.
+Version 1.3 extends the toy game so the hypothetical hider can vary operational signal, control reach, and contamination type (mean shifts or balanced dispersion).
+The observer can choose the number of privately sampled controls and among empirical standard deviation, empirical median absolute deviation (MAD), protected external calibration, or a physics-only noise model.
+Tests must satisfy an explicit false-alarm admissibility condition before entering the observer's resource game.
+The core result is conditional: an unknown long-duration background does not automatically make a system untestable, but unrestricted manipulation of every informative measurement can render the alternative unidentifiable.
+Whether calibration is empirically learned, protected externally, or physically derived is not itself dispositive.
+Identifiability depends on which restrictions survive strategic contamination.
+The experiment is not a test for extraterrestrial life, biological indistinguishability, cryptoterrestrial residence, or historical intervention.
+It is an abstract ON/OFF measurement model for detecting an adaptive source whose footprint can contaminate controls.
+No real anomaly reports, clinical records, genomic samples, or nuclear near-miss data are used.
+Presence, detectable activity, and inferred motive remain distinct.
+The conservation-of-evolutionary-option-value conjecture from earlier versions is one possible motivation, not an entailment of the four hypothetical premises.
+Let there be m=8 candidate OFF controls.
+The defender chooses a policy (measurement count k in {4,6,8} and estimator/calibration method) and privately selects k controls uniformly without replacement after the hider chooses which controls to reach.
+The attacker observes the defender's probability distribution over policies but not the realized sample or Gaussian measurement noise.
+It may reach r in {0,2,4} fixed control identities, and chooses signal s in {0,5,10,20,30}.
+When active it can choose: - none: no control contamination, r=0; - level: add s to each reached control; - spread: add balanced +delta,-delta offsets, delta in {10,20}; - mixed: add level s plus balanced dispersion.
+The identity of reached controls is exchangeable in the assumed homogeneous model; the code fixes the first r.
+A heterogeneous or networked model would not permit this reduction.
+For each simulated independent campaign, channel mean errors (after averaging 100 nominal Poisson-count blocks at background count B=1000) are approximated by independent Gaussians with variance A shared unknown mean cancels from ON-minus-OFF contrasts.
+tau denotes persistent between-channel variation in means, not variation independently averaged away with each block.
+The numerical power calculations are Gaussian approximations, not a reanalysis of the exact Li–Ma Poisson likelihood.
+Level contamination attempts to make ON and OFF means agree, while spread contamination increases dispersion in the controls without changing their mean when both offset signs are observed.
+If only one of a balanced pair is sampled, a sample mean shift can occur as well.
+A hider can also shrink s, a strategy missing from v1.2.
+The resulting detection problem is not characterized by the coverage count r alone.
+empiricalstd: ON minus sample mean of OFF controls, divided by the controls' sample SD times sqrt(1+1/k); calibrated with one-sided Student-t critical values under iid Gaussian null.
+empiricalmad: ON minus sample median OFF, divided by 1.4826MAD times sqrt(1+1/k); one-sided null critical values are determined using 250,000 independent simulated standard-normal reference samples for each k.
+These critical values account for very small k, where Gaussian z or t critical values would not be justified for this statistic.
+protectedscale: ON minus OFF mean divided by externally known sqrt((10+tau²)(1+1/k)); uses a standard-normal cutoff.
+This is an oracle-like idealization: clean tau estimation is assumed secured outside attack reach and is not established by premise 1.
+physicsonly: ON minus OFF mean divided by sqrt(10(1+1/k)), accounting for counting variation but ignoring between-control heterogeneity.
+This can be correctly sized at tau=0 but grossly invalid when tau>0.
+Physics constrains instrument noise, not necessarily environmental variation.
+For a model to be admissible as a defender policy, its simulated null rejection rate must be within 0.007 of 0.01 in the relevant tau scenario; excluded methods are still reported in the detailed sensitivity CSV.
+This cutoff is deliberately coarse for a finite Monte Carlo toy, not a recommended pre-registered standard.
+A real design must assess size across an uncertainty set for tau rather than selecting policies with oracle access to the true tau.
+MAD's 50% asymptotic breakdown point is a robustness property: it does not guarantee optimal detection power at 4 or 8 observations, and exactly half the controls being manipulated is a boundary case.
+In a Gaussian model MAD is less statistically efficient than SD.
+Robustness must be evaluated together with estimator location, null calibration, finite-sample coverage, and attacker strategy.
+No blanket claim that MAD always beats SD is warranted.
+A separate benchmark reproduces a known t-test vulnerability.
+It deliberately fixes the attack to exactly two of the k measured controls, rather than randomizing which candidate controls are observed.
+Parameters: ON signal 20, baseline variance 10 for every channel mean, balanced +delta,-delta OFF offsets, 200,000 independent Gaussian draws, one-sided alpha 0.01.
+These Monte Carlo results reproduce the earlier simulation to sampling error.
+The difference from the main game is the selection frame: when the adversary reaches only r of m=8 candidate controls before k are randomly selected, a balanced pair is not always fully observed.
+The defender chooses a mixture over 12 discrete policies (3 values of k by 4 scale/estimator methods).
+The follower chooses among 45 discrete attack configurations.
+The leader observes a fixed synthetic payoff model, not a particular random realization.
+The follower knows the committed distribution and best responds.
+The hider's utility is with detection-risk penalty set to zero when s=0 (no activity to expose).
+The hider is permitted to cease activity entirely.
+These are hypothetical preference parameters, not experimentally estimated incentives.
+The defender loss is where cmethod is 0 for empirical SD/physics-only, 0.02 for MAD, and 0.06 for protected scale.
+The probability of detection is a calibrated one-sided contrast rejection probability, not proof of adversarial intent.
+The defender loss includes missed signal impacts, sampling and calibration costs, and a false-positive term; false-size-invalid policies are excluded rather than being allowed to purchase apparent power at an unacceptable false-alarm rate.
+For each possible follower response, a linear program minimizes expected defender loss subject to the response being a follower best reply.
+Among tied follower best responses the computation uses the strong Stackelberg convention (ties resolve in the leader's favor), with numerical tolerances explicitly checked.
+The optimization is finite-grid and conditional on the specified functional utilities; changing either can alter equilibria substantially.
+Numbers reflect 30,000 common-random-number synthetic realizations per strategy plus independently simulated MAD critical values.
+The mix in the tau=3 row is an illustrative boundary equilibrium under invented costs, not a recommendation.
+An actor's ability to choose s changes the previous deterrence story: at tau=10 the hider accepts greater observable signal because the observation channel is noisy, even with protected-scale calibration.
+At tau=0 and 3 it operates at reduced signal and reaches all four allowed controls.
+An important interpretive caveat: the tau=10 equilibrium presupposes the defender can obtain protected external scale at its assumed price.
+If such calibration cannot be secured, the game must be resolved with those policies removed, rather than interpreting an oracle-equilibrium as an attainable defense.
+Suppose an observation vector has a common unknown mean B, and under an alternative an unrestricted adversary can add the same persistent s to every measured ON and OFF channel.
+Let both the null and the alternative permit arbitrary B in the same interior range.
+Then whenever the adversary can also match all relevant noise and joint-dependence properties.
+The two parameterizations generate overlapping distributions, so s is not identifiable from those observations alone, no matter how many repeated samples are collected.
+A different labeling of the same distribution does not create information.
+The same ambiguity can occur if an adversary controls the entire history used to calibrate the background.
+Qualification: the identity above requires full distribution matching, not merely raising means.
+If covariance, correlation, energy balance, physical side effects, or other constraints differ, some measurements can remain discriminating even when every channel's mean is spoofed.
+A claim that the adversary has controlled historical observations for a long time does not establish unlimited access or perfect distribution matching.
+Randomized contrasts can cancel nuisance means.
+A Student-t test based on simultaneous exchangeable channels can be correctly sized without knowing the historical mean B, provided its sampling/independence assumptions are satisfied.
+Current structural restrictions can be identifying.
+Conservation laws, independently bounded measurement error, simultaneous multi-modal correlations, and externally constrained intervention reach may yield predictions even without a pre-contact epoch.
+Physics-derived noise is not a substitute for a full environmental model.
+Known Poisson counting variance does not bound persistent between-control heterogeneity by itself.
+At tau=10 the physics-only channel uses the wrong null scale.
+A clean calibration procedure needs a specified security boundary or a demonstrably attack-resistant mechanism.
+It cannot simply be asserted to be outside reach.
+If an alternative is allowed to rewrite arbitrary evidence, it is observationally equivalent by stipulation.
+No passive likelihood ratio can distinguish it without adding restrictions.
+This is an identifiability limit, not independent evidence for the alternative.
+Thus the rigorous conclusion is: without limits on the adversary's reach or the background family, the hypothesis may be unidentifiable; with independently testable limits, information can reappear even in the absence of a pre-contact record.
+Backgrounds are exchangeable independent Gaussian channel means; introduce correlated backgrounds, drifting common factors, and multiple simultaneous physical modalities.
+The hider fixes controlled identities before the private sample; test delayed reaction, imperfect information, and fixed budgets over repeated periods.
+MAD is only one robust scale estimator; compare Qn, Sn, trimmed scale, and joint robust location/scale with finite-sample honest size calibration.
+Derive security-constrained coverage where the hider can spread effort across all controls with partially effective spoofing.
+Replace oracle tau knowledge with uncertainty sets, cross-fitting, and protected calibration protocols with auditable assumptions.
+Compute confidence intervals for Monte Carlo payoffs and response stability, and assess equilibrium sensitivity to small cost changes.
+Replace hypothetical preferences with independently defensible estimates before interpreting any operational predictions.
+(1983), Analysis methods for results in gamma-ray astronomy, ApJ 272:317–324, DOI 10.1086/161295.
+Analogical precedent for ON/OFF analysis, not a model of adversarial manipulation.
+(1993), Alternatives to the median absolute deviation, JASA.
+High-breakdown robust scale estimation and efficiency trade-offs.
+(2023), On Huber's contaminated model, Journal of Complexity 77:101745, DOI 10.1016/j.jco.2023.101745.
+From the archive root: python verifymodelsv13.py --output-dir ..
+Inputs, constants, estimator definitions, seeded randomness, and strict assertions are in the script.
+Outputs are jointstrategyresults.csv, stackelbergjointequilibria.csv, spreadbenchmark.csv, and resultsv13.json.
+Historical code and notes are retained under legacy/ without compiled .pyc or pycache directories.
+No new source of actual observational evidence is claimed.
+Version: 1.3.1 Date: 2026-11-01 Reproducibility: python -B verifymodelsv131.py --output-dir .
+The observer can choose the number of privately sampled controls, scale-calibration strategy, and an inference rule: directional, omnibus equal-means, or a Bonferroni combination.
+Version 1.3.1 corrects the earlier omission of the omnibus channel.
+omnibusprotected / omnibusphysics: two-sided, chi-square equal-means test across all k+1 observed channels, with scale from protected calibration or physics-only calibration.
+combinedprotected / combinedphysics: reject when either the directional Gaussian z-test or omnibus chi-square test rejects using a Bonferroni allocation of alpha/2 to each component.
+Every method targets family-wise size alpha=0.01.
+Directional tests are one-sided, omnibus tests are quadratic and nondirectional, and combined tests use a Bonferroni union.
+Valid methods must pass a simulation-based false-alarm filter.
+For a selected sample of k controls, let the vector be X=(ON,OFF1,...,OFFk) and define the known-scale omnibus statistic where v0=10+tau² for a protected, correctly calibrated test and v0=10 for a physics-only test.
+The central chi-square calibration assumes independent Gaussian errors of the same variance and a common mean across the ON and OFF channels.
+A common unknown background mean drops out of Q; the test does not establish full exchangeability or the identity of any putative cause.
+The combined test rejects if either Z > Phi^{-1}(1-alpha/2) or Q > chi2k^{-1}(1-alpha/2).
+The rejection probability under the null is at most alpha by Bonferroni, and may be slightly below alpha because the tests are dependent.
+Mean inequality among controls can be informative in this stipulated null family, so adding controls improves power against partial level contamination.
+But uncontrolled channel-specific mean differences, covariance, or scale drift can mimic this discrepancy.
+A known tau means the distributional scale of heterogeneity is assumed externally calibrated, not that each channel's realization is known.
+Assuming an unattainable protected calibration would overstate power.
+To compare methods on a consistent budget, protected omnibus/combined testing costs the same as protected directional testing (0.06), while physics-only omnibus/combined testing costs the same as physics-only directional testing (0).
+Measurement cost remains 0.01 per control.
+Physics-only policies that fail null-size validation for tau>0 are excluded from the leader optimization.
+The defender chooses a mixture over 24 discrete policies (3 values of k by 8 test/scale methods).
+The defender's enlarged action set changes the attacker best replies.
+Re-solved synthetic equilibria (30,000 common-random-number campaigns per tau and attack, 250,000 MAD reference draws): The prior v1.3 equilibria were respectively (s=10,r=4,level), (s=10,r=4,level), (s=30,r=4,level), with detection powers 0.211, 0.078, 0.169.
+After the observer can exploit disagreement among controls, the simulated hider stops spoofing controls at all three tau levels, and reduces signal from 10 to 5 or 30 to 20.
+This supports footprint suppression and discouragement of level contamination conditional on the cost model; it does not imply elimination of activity.
+It is not guaranteed under other utilities or greater reach.
+Higher sampling counts are not always optimal: k=4 retains lower measurement cost at tau=0 and partly at tau=3, whereas the optimal tau=10 policy puts 69.7% weight on eight-control combined testing.
+The methodological interpretation is about the cost of preserving contrast, not claims about any actual hidden actor.
+At tau=3 or 10, the physics-only omnibus and combined methods have incorrect size and are disallowed.
+This prevents invalid over-rejection from artificially winning the leader's resource game.
+Results are finite-grid strong-Stackelberg solutions with Monte Carlo payoffs.
+Small changes in utility costs, random seed, calibration sample, or strategy grids may alter mixtures.
+The supplied script reproduces the selected seed; these numerical equilibria are not robust optimization certificates.
+From the archive root: python -B verifymodelsv131.py --output-dir ..
+Outputs are jointstrategyresultsv131.csv, stackelbergjointequilibriav131.csv, spreadbenchmarkv131.csv, and resultsv131.json.
+Legacy v1.3 outputs and script are separately preserved.
+The original extraterrestrial scenario is motivational only; the mathematics is a generic ON/OFF contamination game.
+Run: Main note: ReachLimitedContaminationONOFFv1.3.2.md New v1.3.2 outputs: - jointstrategyresultsv132.csv - stackelbergjointequilibriav132.csv - utilitysensitivityv132.csv - utilityregimesummaryv132.csv - spreadbenchmarkv132.csv - resultsv132.json No pycache or .pyc files are included.
+Run: Primary new outputs: - stackelbergjointequilibriav133.csv - contaminationcostsensitivityv133.csv - contaminationwtpv133.csv - jointstrategyresultsv133.csv - spreadbenchmarkv133.csv - resultsv133.json The note is ReachLimitedContaminationONOFFv1.3.3.md.
+Final maintenance release of the v1.3 series.
+The underlying statistical simulation is v1.3.3; v1.3.4 fixes reporting and adds the robustness–efficiency frontier.
+Primary files: - ReachLimitedContaminationONOFFv1.3.4.md - verifymodelsv133.py (unchanged statistical generator) - contaminationwtpv134.csv - robustnessefficiencyfrontierv134.csv - contaminationcostsensitivityv133.csv - stackelbergjointequilibriav133.csv Key reporting rules: grid-ceiling WTP is a lower bound; size-invalid observer policies are audit-only; frontier comparisons use size-valid rows only.
+Run from this directory: The first command regenerates the v1.3.4 reporting tables.
+The second generates the exact mixed-policy frontier for v1.3.5.
+No Monte Carlo simulation is required for either command.
+Primary v1.3.5 files: - ReachLimitedContaminationONOFFv1.3.5.md - verifyreportingv134.py - verifymodelsv135.py - mixedpolicyfrontierv135.csv - CHANGELOGv1.3.5.md
+The original extraterrestrial scenario is retained only as motivation; no empirical claim about a concealed population is made.
+Version: 1.3.2 Date: 2026-11-01 Reproducibility: python -B verifymodelsv132.py --output-dir .
+This note studies an ON/OFF detection problem in which an adaptive source can reduce its signal and can contaminate a reach-limited subset of control channels.
+The observer may use directional ON-minus-OFF tests, equal-means omnibus tests, or a Bonferroni combination, with empirical, protected, or physics-only scale calibration.
+Version 1.3.2 addresses a weakness in v1.3.1: the equilibrium signal sat on the lower edge of a coarse grid, and the activity/detection utilities had not been stress-tested.
+The signal grid is refined to 0.5-unit spacing below 10, and the game is re-solved under 27 combinations of activity-benefit scale, detection penalty, and benefit curvature for each heterogeneity level.
+The main result is narrower than the earlier claim: footprint suppression is common at low and moderate heterogeneity, but it is not universal.
+At high heterogeneity, most tested utility settings support continued uncontaminated activity.
+Control contamination is rarely optimal once the observer can exploit cross-channel disagreement.
+The project began from four speculative premises about a persistent concealed nonhuman population.
+Those premises no longer enter the mathematics.
+They motivate only the adversarial structure: a source may prefer low detectability, may have long access to the observation environment, and may strategically alter its footprint.
+The actual model is therefore best read as a small study of reach-limited contamination in ON/OFF detection.
+Its conclusions apply only to the stated Gaussian toy model and utility functions.
+If an adversary can make the full observed joint distribution identical to an allowed null distribution, passive observations cannot distinguish the two.
+If reach, timing, physics, or distributional structure prevents full matching, informative contrasts can remain.
+Equal-means structure is not full exchangeability.
+The omnibus test used here asks whether Gaussian channels share a mean under a common known variance.
+That is one testable consequence of exchangeability, not a test of exchangeability itself.
+Ordinary heterogeneity can violate it without an adversary.
+Coverage matters only when the statistic uses cross-channel structure.
+Measuring more controls does little for a pure ON-minus-average statistic against some level attacks, but it can strongly increase power for an omnibus disagreement test.
+The uncontaminated signal grid is 0, 0.5, 1.0, ..., 10.0, 12.5, 15, 20, 25, 30.
+Control-contamination attacks use a smaller strategic grid 2, 4, 5, 7.5, 10, 20, 30 for tractability.
+The observer action set is unchanged from v1.3.1.
+The hider's activity benefit is generalized to where A is the activity-benefit scale and c controls curvature.
+The sensitivity sweep uses - A in {0.3, 0.6, 0.9}; - D in {0.5, 1.0, 2.0}; - c in {2.5, 5.0, 10.0}.
+This gives 27 utility settings per heterogeneity level.
+Statistical power is simulated once per attack and reused across utility settings; only the game utilities and equilibria are recomputed.
+With the original default utility parameters (A=0.6, D=1, c=5): The v1.3.1 grid-floor concern was real at tau=0: the finer game moves the best response below 5.
+The high-heterogeneity equilibrium also shifts from 20 to 15.
+In all three default cases the hider avoids control contamination.
+These detection probabilities are equilibrium outputs under invented utilities.
+They should not be interpreted as empirical detection rates.
+For reporting, hider responses are classified as: - abstain: s=0; - suppress: positive s<10, no control contamination; - operateuncontaminated: s>=10, no control contamination; - contaminate: positive signal with control contamination.
+Across the 27 settings at each tau: Thus footprint suppression is a broad regime at low and moderate heterogeneity in this sweep, but not at high heterogeneity.
+The earlier conclusion that a capable observer generally forces the hider to “do less” was too broad.
+Only two of 81 utility/tau combinations select contamination.
+Both use high activity benefit (A=0.9), unit detection penalty, high curvature (c=10), signal s=30, reach r=2, and a level attack.
+This suggests that the observer's enlarged cross-channel test set usually makes contamination less attractive than changing activity level, within the tested utility region.
+Abstention appears only at tau=0 or tau=3, under low activity benefit (A=0.3) and high detection penalty (D=2).
+No high-heterogeneity setting in this sweep produces abstention.
+The sweep changes the status of the footprint-suppression claim.
+It is not a theorem and not a property of the statistical tests alone.
+It is a game-theoretic outcome jointly determined by: - statistical power; - signal benefit; - detection penalty; - control-contamination costs; - measurement costs; and - the allowed strategy grids.
+Within the tested region, suppression is common for tau=0 and tau=3, while continued uncontaminated operation dominates at tau=10.
+The correct conclusion is therefore: That is an illustration of a robust mechanism—substitution away from contamination—not a universal equilibrium law.
+The present model assumes independent Gaussian channel errors after accounting for scalar heterogeneity tau.
+An unknown covariance matrix Sigma creates the matrix analogue of the earlier scale problem: - innocent correlation can mimic or mask cross-channel disagreement; - empirical covariance estimation can itself be contaminated; - a strategic source may inject correlated structure rather than only mean or scale shifts.
+Version 1.4 should therefore replace scalar tau with structured covariance families and distinguish protected, empirical-robust, and physics-constrained covariance calibration.
+That extension is meaningful only after the utility sensitivity in v1.3.2, because otherwise changes in equilibrium could be incorrectly attributed to covariance when they are actually caused by arbitrary preference choices.
+The project now supports three carefully qualified claims: 1.
+If the alternative can reproduce every observable distribution allowed by the null, passive data cannot distinguish labels on that same distribution.
+If the adversary cannot preserve a valid structural relation—here, an equal-means relation across independently calibrated Gaussian channels—an observer can recover information without knowing an absolute historical baseline.
+When contamination becomes detectable, an adaptive source may substitute toward lower activity.
+The amount of suppression is utility-sensitive, and at high heterogeneity the tested game usually favors continued uncontaminated activity instead.
+These are results about the synthetic adversarial-detection model.
+They neither establish nor refute the motivating extraterrestrial premises.
+Run: python -B verifymodelsv132.py --output-dir .
+Primary outputs: - jointstrategyresultsv132.csv - stackelbergjointequilibriav132.csv - utilitysensitivityv132.csv - utilityregimesummaryv132.csv - spreadbenchmarkv132.csv - resultsv132.json Historical versions are retained for comparison.
+The archive intentionally excludes pycache and .pyc files.
+This patch closes the v1.3.x sensitivity work before covariance structure is introduced in v1.4.
+The extraterrestrial scenario that motivated the project is retained only as a motivating example; all numerical results below concern a synthetic reach-limited adversarial ON/OFF detection game.
+Contaminated and uncontaminated strategies now use the same signal grid: 0.5 increments through 10, then 12.5, 15, 20, 25, and 30.
+This removes the prior coarse-grid bias against contamination.
+At the default activity utility, the reach cost is swept over 0, 0.005, 0.01, and 0.02 per reached control, with spread cost fixed at twice the reach cost.
+For every pure observer policy and heterogeneity level, WTP is defined as the hider's best zero-contamination-cost utility with contamination available minus its best utility without contamination.
+Negative values mean contamination is inferior even when free; economically, positive WTP is max(0, raw difference).
+The signal grid no longer differs between control-contamination and uncontaminated strategies.
+The verified v1.3.2 utility sweep is retained as historical context rather than recomputed in a full cross-product with contamination costs.
+This patch targets the two diagnostics needed to resolve the critique directly.
+At the default contamination costs (0.02 per reached control; spread cost 0.04), the hider again avoids control contamination.
+The refined grid gives s=3.5, 5, and 15 for tau=0, 3, and 10 respectively.
+These are Monte Carlo equilibria under the specified utility function, not general theorems.
+At the default utility parameters, free contamination is selected at every heterogeneity level, normally as a four-control level shift.
+Raising the reach cost to only 0.005 per control is sufficient to switch the best response away from contamination in all three cases.
+This shows why the earlier “contamination is rarely selected” count was not a stable result: the fixed cost constant was doing substantial work.
+For a fixed observer policy d, define This is a cost-free measure of how much strategic value contamination adds before an operating price is imposed.
+It is not itself an equilibrium quantity because the observer policy is held fixed.
+A positive value is the maximum total contamination cost the hider would rationally pay under that policy and the default activity/detection utilities.
+A negative value means the contamination capability has no positive willingness-to-pay.
+The full table is in contaminationwtpv133.csv.
+A few qualitative patterns are robust in this synthetic model: - Mean-only empirical-scale tests can give contamination substantial value, especially when control heterogeneity is larger.
+Protected-scale omnibus tests often make contamination inferior even when it is free; this is the direct value of testing cross-channel disagreement.
+Combined protected tests leave a smaller but usually positive contamination value in many settings because the hider can trade off directional and equality violations.
+Physics-only tests are invalid when natural heterogeneity tau>0 unless the physical model actually accounts for that heterogeneity; negative WTP there should not be interpreted as superior real-world performance.
+The stable statement is therefore weaker and cleaner than the v1.3.2 regime-count claim: The cost-free WTP statistic is preferable to raw regime counts when comparing test architectures because it separates the strategic value of contamination from an arbitrary assumed contamination price.
+The omnibus statistic used here tests equality of Gaussian channel means under a common known variance.
+Equality of means is one consequence of exchangeability, not exchangeability itself.
+Unmodeled heterogeneity or covariance can violate that consequence without any adversary.
+Conversely, an adversary that can induce correlated structure may hide inside an incorrectly specified covariance model.
+That makes covariance the natural v1.4 object: replace scalar heterogeneity tau^2 with a covariance matrix Sigma, distinguish known/protected/estimated Sigma, and track contamination WTP as the primary response variable.
+verifymodelsv133.py uses a fixed seed and 10,000 Monte Carlo draws per policy/attack cell.
+v1.3.3 deliberately reduces this from 20,000 to keep the symmetric attack grid tractable; all reported v1.3.3 files are generated by the packaged script.
+Historical v1.3.2 outputs remain in the package for comparison.
+It corrects interpretation and reporting around the willingness-to-pay diagnostic.
+WTP rows now report when the best contaminated strategy lands at the maximum tested signal.
+Those values are lower bounds, not identified optima.
+In particular, empirical-SD WTP at low/moderate heterogeneity is grid-limited.
+Policies that fail the game's false-alarm-size criterion are explicitly marked invalid and excluded from design comparisons.
+Physics-only policies at positive tau are examples under this model.
+A new table reports the Pareto frontier between uncontaminated hider utility (plain-activity vulnerability) and positive contamination WTP (contamination vulnerability), using only size-valid pure policies.
+This is the bridge to v1.4.
+The corrected table is in contaminationwtpv134.csv.
+WTP values whose contaminated optimum hits the signal ceiling are lower bounds.
+Size-invalid rows are retained only for auditability and must not be used to compare observer designs.
+A few qualitative patterns are robust in this synthetic model: - Mean-only empirical-scale tests can give contamination substantial value.
+For the empirical-SD test at low/moderate heterogeneity the best contaminated attack reaches the maximum tested signal (s=30) with near-zero detection, so the reported WTP (roughly 0.5–0.6 utility units in those rows) is grid-limited and should be read as a lower bound, not a finite optimum.
+Physics-only tests are size-invalid when natural heterogeneity tau>0 unless the physical model actually accounts for that heterogeneity.
+v1.3.4 flags those rows explicitly and excludes them from the robustness–efficiency frontier; their WTP values are diagnostic only.
+For each size-valid pure observer policy, define two losses from the observer's perspective: - plain-activity vulnerability: the hider's best utility when control contamination is forbidden; lower is better; - contamination vulnerability: positive WTP for adding contamination capability at zero contamination cost; lower is better.
+This makes explicit the design tradeoff visible in the protected-scale tests: directional tests tend to suppress plain ON activity more strongly but leave more value to contamination; omnibus tests can drive contamination WTP to zero while permitting more uncontaminated activity; combined tests lie between those endpoints.
+This frontier is descriptive over the current finite set of pure tests.
+It does not establish that the Bonferroni combined test is optimal.
+A weighted combination or a likelihood-ratio test against a composite alternative (ON elevation plus up to r shifted controls) could improve the frontier and is a natural v1.4 design target.
+v1.3.4 deliberately reduces this from 20,000 to keep the symmetric attack grid tractable; all reported v1.3.4 files are generated by the packaged script.
+This maintenance release closes the v1.3 series.
+The extraterrestrial scenario that originally motivated the work is retained only as motivation; the mathematical object is a finite adversarial ON/OFF detection game with reach-limited contamination.
+v1.3.5 makes two corrections to v1.3.4: 1.
+Reproducibility: verifyreportingv134.py deterministically regenerates the v1.3.4 WTP and pure-policy frontier tables from jointstrategyresultsv133.csv.
+Mixed commitments: verifymodelsv135.py computes an exact mixed-policy robustness–efficiency frontier using linear programming.
+The observer commits to a randomized protected-scale test before the hider chooses its action.
+The pure-policy frontier treated each observer test separately.
+But previous versions already allowed the observer to commit to randomized strategies.
+A hider that sees the distribution over tests but not the realized draw must choose one attack against the whole mixture.
+For a mixture x over observer policies, define - U0(x): the hider's maximum expected utility over uncontaminated actions; - UC(x): the hider's maximum expected utility over zero-cost contaminated actions; - WTP(x) = max(0, UC(x) - U0(x)).
+For each WTP cap w and expected-control budget K, v1.3.5 solves minimize U0(x) subject to WTP(x) <= w Ex[k] <= K sumi xi = 1, xi >= 0.
+Because both U0 and UC are maxima over a finite action set, the script obtains the exact finite-game solution by enumerating the uncontaminated best-response face and solving a linear program on each face.
+Only the size-valid protected-scale policy family is used in the mixed frontier: - directional protected-scale; - omnibus protected-scale; - Bonferroni combined protected-scale; for k in {4, 6, 8} controls.
+With no expected-k restriction beyond k <= 8, the zero-WTP optimum is: These improve materially on the best pure zero-WTP policies.
+Randomization prevents the hider from tailoring a contamination strategy to a known test while retaining more power against uncontaminated ON activity than omnibus-only testing.
+At tau=0, for example, the pure omnibus endpoint has plain-activity utility about 0.202 at WTP=0.
+The mixed commitment reduces that to about 0.146 while preserving zero contamination WTP.
+The frontier changes when expected control count is constrained.
+At WTP=0: Lower is better for the observer.
+Thus robustness, power against plain activity, and measurement effort form a three-way design problem.
+The CSV records both expectedk and an illustrative expectedmeasurementcost = 0.01 expectedk; the LP constrains expected k directly rather than burying measurement effort in the objective.
+verifyreportingv134.py reads the verified v1.3.3 payoff table and writes: - contaminationwtpv134.csv - robustnessefficiencyfrontierv134.csv The size-validity rule is explicit: physics-only tests are diagnostic rather than design-valid when tau > 0.
+Grid-ceiling flags are also regenerated deterministically.
+The packaged v1.3.4 reporting CSVs are the outputs of this postprocessor.
+If an actor can make the complete observed joint distribution match an allowed null distribution, passive observations cannot distinguish the hypotheses.
+Reach limits can restore conditional identifiability.
+Partial contamination can violate cross-channel equal-means structure when that structure is independently justified and its covariance/scale is adequately calibrated.
+Directional tests can be efficient against plain activity yet exploitable by control contamination; omnibus tests can make partial contamination counterproductive but sacrifice directional power.
+A hider that cannot anticipate the realized test cannot tailor one contamination attack to each component of the observer's mixed commitment.
+The best mixed frontier improves as the observer can afford to measure more controls.
+Abstention, footprint suppression, contamination, and continued operation are equilibrium outcomes only relative to specified benefits, detection penalties, contamination costs, and background structure.
+A concise closing statement is therefore: v1.4 should replace scalar heterogeneity with a covariance matrix Sigma and compute the mixed-commitment frontier from the outset as Sigma moves from known/protected to estimated to strategically attackable.
+Contamination WTP, plain-activity utility, and measurement effort should remain separate reported axes.
+Replaced the tautological chi-square size check with seeded direct simulation through Σ, contrasts, whitening, and the actual omnibus statistic.
+Added the previously agreed protected-power invariant: simulated omnibus and combined power must match analytic noncentral predictions across clustered/aligned cases.
+Replaced the post-hoc 0.006 frontier regression tolerance with a 675-cell standardized-residual regression against archived v1.3.3 protected-policy Monte Carlo powers.
+Added jointstrategyresultsv133.csv to make that regression self-contained.
+Documented that v1.4 protected attacks are level-only by design; spread/mixed attacks return when Σ is estimated or attackable.
+No substantive protected-frontier or attack-geometry model change from v1.4.0.
+Seeded multivariate-normal verifier now uses method='cholesky' rather than NumPy's default SVD factorization.
+The clustered covariance matrices contain repeated eigenvalues; SVD bases can differ across LAPACK builds, making identical seeds produce different sample paths.
+The positive-definite Cholesky factor is unique up to floating-point rounding and gives a stable seeded construction across builds.
+The cell-regression |mean standardized residual| <= 1.5 bound now states its empirical basis explicitly: four independently checked v1.3.3 seeds produced mean residuals +0.79, +0.02, +0.49, and +0.05.
+The bound was frozen at roughly twice the largest observed common shift.
+No model, covariance family, test, strategy set, utility, or analytic frontier definition changed.
+Clean-estimate stage specification frozen: estimated covariance tests must use finite-sample calibration (Hotelling/scaled-F where applicable), covariance estimator is an observer action, and calibration-data visibility is an explicit information factor.
+Later v1.4 stages use one information factor per player rather than overlapping “regime” and “knowledge” factors: - Observer information: true Sigma / clean estimate Sigma-hatT / poisoned estimate.
+Hider information: true Sigma / its own estimate.
+The present deliverable covers only (observer=true Sigma, hider=true Sigma).
+For one ON channel in its own cluster and eight controls in clusters of size c: Sigma = v I + tau^2 [ rho 11^T + (1-rho) blockdiag(J1, Jc, ...
+Marginal variance is fixed at v + tau^2.
+Increasing rho transfers variance from cluster-specific modes into common mode.
+Common mode cancels in centered contrasts; cluster-aligned directions can nevertheless remain intrinsically noisy.
+Let D map the observed channels to ON-minus-control contrasts and Omega = D Sigma D^T.
+The protected omnibus statistic is the Mahalanobis quadratic form.
+Under a mean shift with contrast vector z, its noncentrality is lambda = z^T Omega^-1 z and power is computed exactly from the noncentral chi-square distribution.
+Known covariance therefore does not neutralize an aligned attack.
+It removes covariance uncertainty; it cannot erase genuine high-variance directions.
+rho=0,c=1 reduces exactly to the independent scalar-heterogeneity model.
+Adding pure common-mode covariance leaves contrast covariance unchanged.
+The protected omnibus test has nominal null size for every positive-definite Sigma.
+The analytic anchor agrees with the archived v1.3.5 Monte Carlo frontier within a declared regression tolerance.
+Exact byte equality is not meaningful because the predecessor is sampled.
+When estimated and attackable covariance stages are added, compare frontiers at fixed WTP cap and effort: Delta(w) = Uplain(w; estimated/attackable) - Uplain(w; protected).
+The protected frontier is the analytic baseline.
+The later empirical question is the excess vulnerability caused by estimation error or calibration poisoning, beyond intrinsic Mahalanobis geometry.
+Effort remains a vector (E[k], T); protected covariance has no calibration-length cost, while estimated regimes will expose T explicitly.
+This maintenance release hardens the protected-covariance benchmark before the clean-estimate and attackable-covariance stages.
+The protected regime assumes the observer knows the true covariance matrix Σ and uses it in the test.
+Its role is to separate intrinsic attack geometry from any later excess vulnerability caused by estimating or poisoning Σ.
+For nine channels (one ON channel and eight controls), Σ = v I + τ² [ ρ 11ᵀ + (1−ρ) blockdiag(Jc) ].
+At ρ = 0 and c = 1 this reduces exactly to (v+τ²)I, which is the independent scalar-heterogeneity model used by the protected-scale branch of v1.3.
+For centered contrasts z = Cx, the contrast covariance is Ω = CΣCᵀ.
+The protected omnibus statistic is Mahalanobis: Q = zᵀ Ω⁻¹ z.
+Under a fixed mean shift its power is given by a noncentral χ² distribution with noncentrality λ = μzᵀ Ω⁻¹ μz.
+v1.4.1 replaces two weak v1.4.0 checks.
+ρ=0,c=1 gives (v+τ²)I to numerical precision.
+Direct multivariate-normal simulation under clustered Σ exercises the actual whitening/statistic path and must reproduce the nominal 1% omnibus size within a four-Monte-Carlo-SE envelope.
+Direct simulation across several clustered/aligned/misaligned cases must match the analytic omnibus and combined powers within a four-Monte-Carlo-SE envelope.
+All 675 non-null protected-policy Monte Carlo cells at τ=3 are compared with their exact independent-model powers.
+Differences are divided by their binomial Monte Carlo standard errors.
+The residual SD must remain near one; a common mean offset is allowed because v1.3.3 deliberately reused the same random draws across attacks.
+For the archived v1.3.3 seed, the standardized residual mean is +0.793234 and SD is 0.959403.
+This is consistent with the previously observed common-random-number seed shift and Monte Carlo spread, rather than a model mismatch.
+Known covariance does not neutralize an aligned attack.
+Whitening correctly weights directions by their actual covariance; it cannot make a genuinely noisy eigen-direction as informative as a quiet one.
+Thus the protected benchmark captures the intrinsic geometric component of contamination value.
+Later v1.4 stages should measure frontier degradation relative to this protected baseline rather than attributing all difficulty to covariance estimation.
+The protected benchmark intentionally includes level shifts only.
+Spread and mixed attacks from v1.3 are omitted here because with true Σ fixed and protected they do not attack the covariance estimator; they simply induce additional observable structure under the specified mean-shift testing problem.
+They must return in the estimated-Σ and attackable-Σ stages, where spread injection can alter or poison Σ̂ and is therefore strategically distinct rather than redundant.
+protectedfrontieranchorv141.csv - protectedattackgeometryv141.csv - protectedsimulationchecksv141.csv - protectedv133cellresidualsv141.csv - protectedinvariantsv141.csv The archived jointstrategyresultsv133.csv is included so the cell-level regression can be regenerated from the package itself.
+v1.4.2 retains the v1.4.1 substantive checks and makes the seeded simulation portable across linear-algebra builds.
+Three additional checked seeds produced mean residuals +0.02, +0.49, and +0.05.
+The verifier therefore freezes |mean| <= 1.5 (roughly twice the largest observed common shift) together with residual SD in [0.65, 1.35].
+This records the basis of the bound rather than tuning it to the archived seed.
+The seeded multivariate-normal verifier uses Cholesky factorization explicitly.
+Clustered covariance matrices have repeated eigenvalues, so SVD-based seeded sampling is not portable across LAPACK implementations even when the distribution is identical.
+protectedfrontieranchorv142.csv - protectedattackgeometryv142.csv - protectedsimulationchecksv142.csv - protectedv133cellresidualsv142.csv - protectedinvariantsv142.csv The archived jointstrategyresultsv133.csv is included so the cell-level regression can be regenerated from the package itself.
+Before the estimated-covariance stage, three choices are fixed.
+First, a statistic whitened by an estimated covariance must use its finite-sample reference distribution rather than chi-square critical values when that distribution is known; for the ordinary independent covariance estimate/new-observation setup this is the relevant Hotelling/scaled-F correction and requires adequate calibration degrees of freedom.
+Second, covariance estimation method is an observer action: both a full covariance estimate and lower-dimensional structured estimates belong in the policy set, with misspecification risk recorded explicitly.
+Third, calibration-data visibility is an information factor: the hider may know only the true covariance, or may additionally see the realized estimated covariance when calibration records are public.
+Private/randomized calibration membership is reserved for the attackable stage.
+Run: The v1.3.5 frontier remains packaged as historical context.
+The v1.4.1 regression invariant operates at the 675 Monte Carlo power cells where v1.3 sampling noise entered, rather than imposing a post-hoc tolerance on the downstream frontier.
+See PROTECTEDBENCHMARKv1.4.1.md for scope, invariants, and the deliberate omission of spread/mixed attacks from the protected stage.
+Run: The verifier uses Cholesky-based seeded multivariate-normal sampling for cross-build reproducibility.
+This note asks whether the project's machinery for correlated backgrounds, contaminated controls, and strategic response can improve the measurement of digital advertising.
+The motivating question is not "does advertising work?" The literature already shows that advertising can have real, heterogeneous causal effects.
+The narrower question is: This is a natural application of the project because advertising systems often combine three difficult features at once: 1.
+the treatment is targeted rather than randomly assigned; 2.
+the measurement layer may be controlled by or economically coupled to the delivery layer; and 3.
+the observed outcomes are multichannel and strongly correlated.
+Gordon, Zettelmeyer, Bhargava, and Chapsky (2019) compare observational estimates with 15 randomized Facebook advertising experiments covering about 500 million user-experiment observations and 1.6 billion impressions.
+Their main result is that observational methods often fail to recover the randomized causal effects even after conditioning on extensive behavioral and demographic data.
+A later large-scale study by Gordon, Moakler, and Zettelmeyer (2023) analyzes hundreds of Facebook experiments and again finds large errors in nonexperimental estimates.
+The Kellogg summary reports median absolute percentage-point differences in lift of 115, 107, and 62 for upper-, mid-, and lower-funnel outcomes, while median randomized lifts were 28, 19, and 6 percentage points respectively.
+These results do not imply that advertising has no effect.
+They imply that ordinary observational measurement can be a poor estimator of that effect.
+Randomized field experiments have found positive effects in some settings.
+Johnson, Lewis, and Reiley report a 3.6% sales increase in a large retailer display-ad experiment.
+Sahni, Narayanan, and Kalyanam report that experimental retargeting increased return visits to a retailer site by 14.6% over four weeks.
+Dai, Kim, and Luca's Yelp experiment randomized advertising across 18,294 restaurants and found positive average effects on multiple purchase-intention outcomes, with substantial heterogeneity across firms.
+This motivates a model with heterogeneous feasible footprint directions, not a blanket null of zero advertising effect.
+Blake, Nosko, and Tadelis (2015) used large-scale eBay experiments and found that conventional nonexperimental paid-search estimates substantially overstated causal returns.
+Brand-keyword advertising showed no measurable short-run benefit in their experiments, while non-brand effects were concentrated among new and infrequent users.
+Lewis and Rao (2015), analyzing 25 large field experiments, show why this is statistically difficult: individual sales are very noisy relative to the cost of advertising, and confidence intervals for ROI can remain extremely wide even in very large experiments.
+They also emphasize that targeted exposure creates severe selection bias for observational methods.
+A randomized field experiment on programmatic advertising reports that a conventional cost-per-action regime can incentivize the platform to target users who are already likely to purchase rather than users whose purchasing probability is most increased by advertising.
+In the reported experiment, a large share of platform fees was associated with purchases that would have happened anyway.
+This is structurally similar to our distinction between moving a measurement channel and moving the underlying physical/economic outcome channel.
+Springborn and Barford (USENIX Security 2013) measured pay-per-view networks that generated invalid ad impressions by causing hidden pages to render in real users' browsers.
+Their work demonstrates that nominal impression counts can be increased without the intended human-attention process.
+This gives us a concrete example of a channel whose observed count can move without the corresponding economic mechanism moving with it.
+Let a time-indexed observable vector be where, for example: - \(A\): ad spend, - \(I\): impressions, - \(C\): attributed conversions, - \(V\): site visits or demand proxy, - \(R\): revenue, - \(M\): gross margin or contribution profit.
+Let ordinary activity have mean \(\mu\) and covariance \(\Sigma\).
+A real causal advertising effect introduces a footprint \(s u\), where \(u\) specifies the expected cross-channel pattern.
+The protected-background detectability of that footprint is governed by Two equal-size effects can therefore have very different detectability depending on where they lie in the background covariance geometry.
+The plot is synthetic and illustrative.
+It shows the project's central point: high raw variance is not the same thing as high concealment capacity.
+What matters is variance along the feasible joint direction after covariance is accounted for.
+A core failure mode is that people with high latent purchase intent are both more likely to be targeted/exposed and more likely to purchase anyway.
+Then need not equal the causal effect The following simulation holds the true causal lift fixed at one percentage point while gradually strengthening an unobserved purchase-intent variable that affects both exposure and purchase probability.
+The randomized estimate remains near the true one-point effect while the observational exposed-versus-unexposed difference grows dramatically.
+This is a synthetic demonstration, not a claim about the magnitude of bias in any particular advertising platform.
+The advertising system can be represented as several possible footprint classes: A real effect should propagate through downstream channels in some coherent direction: An attribution system can move measured conversions with much weaker movement in independent economic outcomes.
+This creates a footprint concentrated in attribution and proximal engagement channels.
+Fraud or bots can increase impressions, clicks, or sessions without reproducing the full downstream human/economic joint distribution.
+Targeting high-intent users creates a strong observed association between exposure and purchase even when the incremental treatment effect is small.
+The practical question is therefore not whether a single metric rises, but whether the joint effect vector matches a plausible causal footprint.
+Define an outcome vector using channels whose measurement ownership differs where possible.
+Estimate a clean background covariance \(\widehat\SigmaT\) from randomized holdout or otherwise protected calibration periods.
+Estimate the treatment-control effect vector \(\widehat\delta\).
+Compare the observed direction with predeclared causal footprint families such as: - attribution-heavy, - traffic-heavy, - revenue-heavy, - margin/profit-heavy.
+Report both causal lift and cross-channel consistency rather than one platform attribution metric.
+The project's finite-\(T\) work is directly relevant because \(\widehat\SigmaT\) must be estimated rather than assumed known.
+The Criteo Uplift Prediction Dataset is an unusually good first testbed because it was assembled from randomized incrementality tests.
+The public release contains millions of user observations, anonymized features, treatment assignment, exposure, visits, and conversions.
+It enables a controlled benchmark: 1.
+Treat randomized treatment/control conversion lift as the protected causal anchor.
+Construct intentionally observational comparisons using exposure or propensity-like subsets.
+Measure the gap between observational attribution and randomized incrementality.
+Estimate feature covariance and test whether the project's geometry predicts where observational bias is easiest to hide.
+Artificially contaminate selected feature/control channels and measure how robust covariance estimators and mixed tests behave.
+Because the features are anonymized, Criteo cannot answer every economic question, but it is ideal for validating the statistical machinery before moving to richer firm-level data.
+Construct firm-quarter panels with advertising/marketing expense where disclosed, revenue, gross margin, sector demand, search interest, and macro controls.
+This is useful for descriptive multichannel covariance work but not sufficient by itself for causal identification, because ad spending is endogenous.
+Use geographic or temporal advertising shutdowns when available.
+These create natural ON/OFF contrasts closer to the original research design.
+Any dataset with explicit randomized holdout is preferred.
+The key project requirement is the ability to compare an attackable observational measurement channel with a protected causal anchor.
+The framework makes several empirical predictions that can fail: 1.
+Observational attribution error should be largest along poorly constrained covariance directions.
+Independent downstream channels should reduce apparent lift when the original signal is mostly attribution or invalid traffic.
+Randomized holdout should reduce the value of measurement-channel manipulation.
+As clean calibration length \(T\) grows, covariance-estimation loss should converge toward the protected benchmark.
+If a metric is genuinely causal, its effect should not disappear merely because the observer switches to a protected measurement channel.
+Failure of these predictions would weaken or require revision of the proposed transfer from the anomaly-detection framework to advertising measurement.
+It does not establish that digital advertising is generally ineffective.
+It does not establish that a particular platform commits fraud.
+It does not infer fraud from a mismatch between attribution and incrementality.
+It does not treat slow revenue growth among large advertisers as causal evidence against advertising; firm growth is confounded by industry mix, maturity, acquisitions, pricing, macro conditions, and endogenous ad spending.
+It does not yet validate the covariance framework on raw advertising experiment data.
+That is the next empirical step.
+The strongest current conclusion is narrower: - Blake, T., Nosko, C., & Tadelis, S.
+Consumer Heterogeneity and Paid Search Effectiveness: A Large-Scale Field Experiment.
+Which Firms Gain from Digital Advertising?
+A Large Scale Benchmark for Uplift Modeling.
+R., Zettelmeyer, F., Bhargava, N., & Chapsky, D.
+A Comparison of Approaches to Advertising Measurement: Evidence from Big Field Experiments at Facebook.
+R., Moakler, R., & Zettelmeyer, F.
+A Large-Scale Exploration of Non-experimental Approaches to Advertising Measurement.
+When Less Is More: Data and Power in Advertising Experiments.
+The Unfavorable Economics of Measuring the Returns to Advertising.
+Quarterly Journal of Economics 130(4), 1941–1973.
+Measuring the Effects of Advertising: The Digital Frontier.
+University of Chicago Press / NBER.
+S., Narayanan, S., & Kalyanam, K.
+An Experimental Investigation of the Effects of Retargeted Advertising: The Role of Frequency and Timing.
+Impression Fraud in On-line Advertising via Pay-Per-View Networks.
+So much crime, so little pay.
+Pipeline complete; raw-data execution pending local availability of Criteo Uplift v2.1.
+The ChatGPT execution environment used to prepare this section could read the official dataset metadata but could not follow the binary-download redirect to the 311 MB gzip.
+No exposure-based empirical result is claimed below until analysis/criteo/analyzecriteoattribution.py is run against the actual v2.1 file.
+This boundary is deliberate: the purpose of this section is to test the framework on a real randomized advertising dataset, not to substitute web-reported aggregates for calculations that require row-level data.
+Criteo Uplift v2.1 is built from randomized incrementality tests.
+Each row contains 12 anonymized pre-treatment features plus: - treatment: randomized offer / participation in the ad auction, - exposure: actual ad exposure / auction win, - visit, - conversion.
+The debiased v2.1 release has 13,979,592 rows and an approximately 85/15 treatment/control split.
+The publisher explicitly notes that an earlier version contained advertiser-related leakage and released the debiased replacement to remove that confounding structure.
+This gives us exactly the separation we want: The randomized offer is the protected channel.
+A public full-v2.1 recomputation reports: The first three values are an independent full-file recomputation reported by firefly1248/criteo-uplift-modeling; the 3.60% first stage is also reported there from the full file.
+These are external cross-checks, not outputs generated by this repository yet.
+A common observational contrast is It answers a different question from the randomized ITT because users who actually receive an impression are selected by the auction and delivery system.
+Because the randomized offer can serve as an instrument for actual exposure, the Wald estimand is The dataset has one-sided non-compliance: published full-file audits report zero exposure=1 rows in control, so the denominator is approximately 0.0360.
+Using the reported conversion ITT: or about 3.20 percentage points.
+This causal interpretation still requires the standard IV assumptions, especially exclusion and independence in addition to relevance and monotonicity.
+The original framework says that an activity footprint is easier to hide when it lies in a high-variance direction of the calibrated background covariance: For Criteo we reinterpret the background as the covariance of the 12 anonymized pre-treatment features in the randomized control group.
+Within exposure-propensity bin \(b\), define the exposed-vs-unexposed centroid shift among randomized treated users: Normalize its direction: Then compute: and the total selection displacement The observational attribution bias on the common exposure-effect scale is The empirical question is not whether covariance geometry must predict bias.
+It is whether is systematically associated with \(Cb\), \(Mb\), or both.
+That is a genuine transfer hypothesis.
+The original synthetic framework does not guarantee it because outcome association matters: a covariate direction can be easy to hide in while being irrelevant to conversion.
+analysis/criteo/analyzecriteoattribution.py performs the following steps: 1.
+Estimate the protected feature covariance \(\Sigma\) from randomized controls.
+Fit an exposure-propensity model \(P(A=1\mid X,Z=1)\) on a deterministic treated-user sample.
+Divide the population into propensity bins.
+In each bin calculate randomized ITT for conversion and visit.
+Calculate the first stage, actual exposure among randomized treated users.
+Form a Wald LATE for conversion and visit.
+Calculate the naive exposed-vs-unexposed contrast among randomized treated users.
+Define attribution bias as naive contrast minus Wald LATE.
+Compute exposed/unexposed centroid shifts in standardized feature space.
+Measure directional concealment capacity and Mahalanobis selection magnitude.
+Test Pearson and Spearman associations between covariance geometry and absolute attribution bias.
+Produce three figures: - observational attribution vs randomized/IV benchmark, - geometry vs attribution bias, - exposure first stage across propensity bins.
+A single global exposed-vs-unexposed contrast can tell us that exposure is selected, but not where selection causes the most attribution error.
+Binning by predicted exposure propensity creates repeated local experiments.
+Within each bin we ask: - How likely was actual exposure?
+What did randomization say about causal lift?
+How far apart were exposed and unexposed users in the protected covariance geometry?
+If the framework transfers, bins with favorable concealment geometry should tend to support larger observational distortions for a given visible feature displacement.
+The two figures currently committed in figures/criteo/ use externally reported full-v2.1 aggregates only: - publishedfullv21conversionrates.png - publishedfullv21ivscale.png They are included to document the randomized anchor and the change of scale from ITT to the exposure-level IV estimand.
+They do not answer the geometry-vs-bias question.
+The raw-data run will add: - criteoattributionvslate.png - criteogeometryvsbias.png - criteofirststagebypropensity.png - analysis/criteo/criteoattributionresults.csv - analysis/criteo/criteoattributionsummary.json From the repository root: For a quick plumbing check: The full analysis streams the gzip file rather than requiring the entire uncompressed dataset in RAM.
+A null result would be informative: it would show that the covariance-concealment result does not transfer automatically from adversarial sensor models to advertising selection.
+Publisher: Criteo AI Lab, Criteo Uplift Prediction Dataset, v2.1.
+The raw dataset is licensed CC BY-NC-SA 4.0.
+This repository intentionally does not redistribute the raw file.
+The download script verifies the Hugging Face file SHA256: 2716e1bf0fd157a93b5bf86924d9088419dfbac2022c6cd90030220634f616dc - Diemert, E., Betlei, A., Renaudin, C., & Amini, M.-R.
+firefly1248/criteo-uplift-modeling, public independent recomputation used here only as a cross-check for full-v2.1 aggregate treatment/control rates and first-stage exposure.

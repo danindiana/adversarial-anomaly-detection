@@ -1,0 +1,175 @@
+Short scripts Claude used to re-run and probe each release independently of the packaged verifiers.
+They are reviewer probes, not part of the packaged pipelines; each one produced a specific correction or confirmation recorded in the main README and git history.
+The two v140 scripts import verifyprotectedv140.py, which ships in covariance/ at tags v1.4.0–v1.4.2 (git checkout v1.4.0 -- covariance if it is missing).
+This section applies the project's framework to a domain where the hidden, adaptive actor is real: digital advertising.
+It was prompted by Don Marti's post So much crime, so little pay (March 2026), which argues that surveillance advertising delivers little growth to the brands paying for it while fraud and intermediaries capture the value.
+Advertising measurement combines all three features the framework was built for: 1.
+The treatment is targeted, not randomly assigned.
+People likely to buy anyway are the ones most likely to see the ad.
+The measurement layer is often controlled by, or paid alongside, the delivery layer.
+The same system that shows the ad also reports its effect.
+The outcomes are many, noisy and correlated.
+Spend, impressions, clicks, attributed conversions, visits, revenue and margin move together for ordinary reasons.
+Ad effects are tiny relative to noise.
+Lewis & Rao (2015) analyzed 25 large display-ad field experiments (about $2.8M of spend).
+The standard deviation of individual sales is typically about ten times its mean, and the median 95% confidence interval on ROI is more than 100 percentage points wide.
+In their example, a campaign with a 25% ROI is indistinguishable from zero at 200,000 users.
+Observational measurement misses by more than the effect itself.
+Gordon, Zettelmeyer, Bhargava & Chapsky (2019) compared observational methods with 15 randomized Facebook experiments.
+In one study the true lift was 2.4% and the closest observational estimate was 1,306%.
+Gordon, Moakler & Zettelmeyer (2023) extended this to 663 experiments; see Figure 5.
+Some paid advertising buys sales that would have happened anyway.
+Blake, Nosko & Tadelis (2015) found that eBay's brand-keyword search ads had no measurable short-term benefit, and that non-brand returns were concentrated among new and infrequent users.
+Advertising can still work, and its effects vary.
+A 3-million-user retail experiment found a 3.6% sales increase (Johnson, Lewis & Reiley, 2017); retargeting caused 14.6% more users to return within four weeks (Sahni, Narayanan & Kalyanam, 2019); and giving 7,209 of 18,294 restaurants free Yelp ads raised purchase-intention outcomes by 7–19%, with larger gains for some kinds of business (Dai, Kim & Luca, 2023).
+The framework is not a blanket null.
+Invalid traffic is a real measurement channel.
+Springborn & Barford (2013) documented pay-per-view networks that render hidden ads in real users' browsers, inflating impression counts with no human attention behind them.
+Herley (2026) bounds the fraction of script-generated traffic in a human/bot mixture using structural relationships between features: matching individual metrics is easier than matching how they co-vary.
+Two cautions on the motivating evidence.
+The slow-growth comparisons in Marti's post (large advertisers growing at roughly 2% a year against about 4.7% nominal GDP) are aggregate residuals with a huge background: industry mix, maturity, acquisitions, pricing and the macroeconomy.
+Advertising is also endogenous; struggling firms may advertise more because they are struggling.
+By the project's own standard that is suggestive, not causal.
+All synthetic results share a 2% organic conversion rate.
+Figures render in light or dark to match your GitHub theme.
+A two-arm experiment split evenly has expected t-statistic d·√N / 2, where d is the per-user lift divided by the per-user sales SD.
+That reproduces Lewis & Rao exactly: t = 3.30 at 2M users and 1.04 at 200k.
+Their example campaign needs 1.6 million users to reach t = 3.
+In framework terms this is the uncalibrated variance V from v1.1, where a hider's safe footprint scales as √(κV).
+When per-customer sales vary this much, a worthless or fraudulent channel can be large and stay invisible for years, which is how "so little pay" can persist without anyone proving it.
+Three illustrative campaigns, 1M users per arm, following ChatGPT's three hypotheses: - H0, worthless.
+The ads cause nothing, but targeting means last-touch attribution still credits about 2 organic conversions per 1,000 users to the ad.
+The ads cause about 1 conversion per 1,000; attribution reports about three times that, the size of gap Gordon et al.
+The same real effect as H1, plus click injection that stamps a last touch onto conversions that were going to happen anyway.
+Attribution reports 9; the holdout still shows about 1.
+The holdout cannot be fooled by attribution, but attribution alone cannot tell H0, H1 and H2 apart.
+That is the framework's non-identifiability result: the channel the actor controls cannot clear the actor.
+Six vendors each get an advertiser-run randomized holdout.
+For each vendor, the observer computes excess attribution: attributed conversions minus holdout-measured incremental conversions.
+Honest vendors' excess should agree up to noise, so a cross-vendor omnibus test (the v1.3.1 exchangeability test) flags a vendor whose excess stands out.
+One vendor steals a share of organic conversions.
+Two further results from the framework apply directly: - Honest heterogeneity is where theft hides.
+Vendors target differently, so honest excess attribution varies between them (between-vendor SD τ).
+At 200k users per arm, the 50%-detection threshold rises from 8% to 12% at τ = 0.5 conversions per 1,000, and to 20% at τ = 1 per 1,000.
+This is the v1.2 τ result.
+If the observer assumes τ = 0 when it is 0.5 or 1 per 1,000, the nominal 1% test raises false alarms 25% or 78% of the time, accusing honest vendors.
+The analytic power is checked against a direct binomial simulation of all six vendors (simulated power 0.49 at the 8% point).
+The simulated false-alarm rate is 0.7% rather than the nominal 1%, because the analytic variance slightly overstates the noise; the stated thresholds are therefore conservative.
+Some lift studies are run by the vendor being measured.
+If the vendor fills part of the holdout with users its model predicts won't buy, a campaign with zero true effect shows positive lift: The 95% noise band at 200k users per arm is ±4.3%, so at 25% the fake lift is already well outside it.
+This is the framework's "attackable calibration" stage in concrete form: a contaminated control does not just hide an effect, it manufactures one.
+The remedy is the same as in v1.1: the advertiser randomizes the holdout privately, so the vendor cannot see or shape it.
+Across 663 Facebook experiments, the median absolute error of non-experimental estimates (115, 107 and 62 percentage points for upper-, mid- and lower-funnel outcomes) is several times the median true lift (28%, 19% and 6%).
+These are published values, not a simulation.
+Why observational estimates miss (Figure 5) in one picture.
+Each user has a latent purchase intent; the ad adds exactly one percentage point to everyone's purchase probability.
+As targeting leans harder on intent, the naive exposed-vs-unexposed comparison climbs from 1.0 to 12.3 points, because the exposed group is full of people who were going to buy anyway.
+The randomized holdout stays at about 1 point throughout.
+No fraud is involved: selection alone produces a twelvefold overstatement.
+The protected-covariance result from v1.4, on seven synthetic ad metrics (spend, impressions, clicks, attributed conversions, visits, revenue, margin).
+Every footprint has the same size; what differs is its direction.
+Concealment capacity is 1/√(uᵀΣ⁻¹u), and the per-metric view computes the same thing while ignoring correlations.
+Bot traffic is the clearest case.
+Clicks and impressions rise but visits do not.
+Metric by metric it looks like the easiest thing to hide (2.75); jointly it is 2.5 times harder (1.08), because clicks and visits normally move together and this footprint breaks that link.
+This is Herley's point, and the framework's: matching each metric is easy, matching how they co-vary is not.
+Moving with the grain is cheap.
+A traffic-heavy footprint, which raises impressions, clicks and visits together the way ordinary demand does, keeps most of its cover (2.19).
+Margin-heavy is the one case where the joint view gives more cover than the per-metric view, because revenue and margin normally move together.
+Which footprint looks easiest to hide depends on whether correlations are modeled, so a detector that checks metrics one at a time is aiming at the wrong targets.
+The covariance is illustrative, not estimated from real data; estimating it from protected holdout periods is the finite-T problem in the main project.
+ChatGPT's extension, in the project's notation.
+Let the observable vector be with ordinary covariance Σ.
+A real advertising effect should leave a coherent footprint s·u that propagates downstream (exposure → demand → sales → margin); its detectability is λ = s² uᵀ Σ⁻¹ u.
+An attribution-only or invalid-traffic effect moves the cheap-to-move channels (impressions, clicks, attributed conversions) without the matching movement in revenue or margin.
+Choose outcome channels with different measurement owners where possible.
+Estimate the background covariance Σ̂T from protected (advertiser-randomized) holdout periods.
+Estimate the treatment-minus-control effect vector δ̂.
+Compute Q = δ̂ᵀ Σ̂T⁻¹ δ̂, and compare the direction of δ̂ with pre-declared footprint families: attribution-heavy, traffic-heavy, revenue-heavy, margin-heavy.
+Report causal lift and cross-channel consistency together, never a single platform metric.
+Because Σ̂T is estimated rather than known, this is exactly the v1.4 finite-T stage of the main project.
+Moving evaluation from platform attribution to protected randomized incrementality shrinks the set of directions U a measurement-gaming actor can use, so its concealment capacity cannot increase: Cprotected ≤ Cold.
+If reported performance collapses after such a switch, the old "signal" lived in an attackable measurement channel.
+That says where the signal was, not that anyone committed fraud.
+The same question, which directions can an actor move cheaply inside the observer's background covariance?, applies wherever people are paid on a metric: hospital and school indicators, corporate KPIs, benchmarks, AI evaluations.
+Observational attribution error is largest along poorly constrained covariance directions.
+Adding independent downstream channels reduces apparent lift when the original signal is mostly attribution or invalid traffic.
+Advertiser-randomized holdouts reduce the value of measurement-channel manipulation.
+As clean calibration length T grows, the estimated-covariance loss converges to the protected benchmark.
+A genuinely causal effect does not disappear when the observer switches to a protected measurement channel.
+Failure of these would weaken, or force revision of, the transfer from the anomaly-detection framework to advertising.
+The Criteo uplift dataset is the natural first test bed: about 14 million users from Criteo's randomized incrementality tests, with 12 anonymized features, a treatment flag (about 85% treated), an exposure flag, and visit and conversion outcomes over two weeks (Diemert et al., 2021).
+Use treatment-vs-control lift as the protected causal anchor.
+Reconstruct exposure-based observational estimates and measure their gap from the anchor.
+Plant synthetic attribution thieves with known reach and cost; measure how well holdout-consistency tests catch them as they adapt.
+Estimate feature covariance and test whether the framework's geometry predicts where observational bias lives.
+Steps 1, 2 and 4 are now a runnable pipeline in criteo/, with randomized anchor figures from published aggregates, bootstrap intervals, a weak-first-stage guard and a synthetic end-to-end test.
+The data is not redistributed here (CC BY-NC-SA 4.0); the row-level run is still pending.
+Step 3 is not built yet.
+It runs in a few seconds and checks itself: it asserts that it reproduces Lewis & Rao's reported t-statistics, and that the analytic detection power matches a direct binomial simulation.
+setup.sh reruns it and compares results.csv byte for byte.
+Blake, T., Nosko, C., & Tadelis, S.
+Consumer heterogeneity and paid search effectiveness: A large-scale field experiment.
+doi:10.3982/ECTA12423 - Dai, W., Kim, H., & Luca, M.
+Which firms gain from digital advertising?
+nber.org/papers/w30925 - Diemert, E., Betlei, A., Renaudin, C., Amini, M.-R., Gregoir, T., & Rahier, T.
+A large scale benchmark for individual treatment effect prediction and uplift modeling.
+R., Zettelmeyer, F., Bhargava, N., & Chapsky, D.
+A comparison of approaches to advertising measurement: Evidence from big field experiments at Facebook.
+R., Moakler, R., & Zettelmeyer, F.
+A large-scale exploration of non-experimental approaches to advertising measurement.
+Estimating the amount of script-generated traffic in a mixture.
+When less is more: Data and power in advertising experiments.
+Ghost ads: Improving the economics of measuring online ad effectiveness.
+The unfavorable economics of measuring the returns to advertising.
+Quarterly Journal of Economics 130(4), 1941–1973.
+So much crime, so little pay.
+blog.zgp.org (motivating commentary, not causal evidence) - Sahni, N.
+S., Narayanan, S., & Kalyanam, K.
+An experimental investigation of the effects of retargeted advertising: The role of frequency and timing.
+Stanford GSB - Springborn, K., & Barford, P.
+Impression fraud in on-line advertising via pay-per-view networks.
+usenix.org The literature review, the H0/H1/H2 framing, the multichannel test, the metric-gaming generalization, the falsifiable predictions and the designs of Figures 6 and 7 were drafted by ChatGPT.
+The case-study code, figures and numbers were built by Claude (Figures 6 and 7 rebuilt from ChatGPT's designs with stated parameters so they regenerate from the script), which also checked every citation against its source and corrected details (for example, the Yelp study randomized 7,209 of 18,294 restaurants, not all of them).
+Criteo Uplift v2.1 comes from randomized incrementality tests: 13,979,592 users, each with 12 anonymized pre-treatment features and four columns.
+Version 2.1 replaced an earlier release that leaked advertiser information.
+The dataset is licensed CC BY-NC-SA 4.0, so this repository never stores it; data/ is git-ignored.
+(2021, Table 2), 4 features are continuous (f0, f2, f7, f10) and 8 are hashed categorical codes with 60 to 3,743 values each.
+The first four come from a public full-file recomputation (firefly1248/criteo-uplift-modeling), not from this repository.
+They agree with the dataset paper: 0.85 × 0.3089% + 0.15 × 0.1938% = 0.29% overall conversion (Table 1: 0.29%), and 0.1152 / 0.3089 = 37.3% relative uplift (Table 1: 37.2%, so the paper takes relative uplift over the treated rate).
+The LATE is valid under the usual instrumental-variable assumptions: random offer, offer acts only through exposure, and no exposure in control, which this design guarantees.
+Within bins of predicted exposure propensity (built from pre-treatment features only, so randomization holds inside each bin), with R the feature correlation matrix in the randomized control group: The question: is |BIASb| associated with Cb or Mb?
+This is a transfer hypothesis, not something the synthetic framework guarantees: a direction can be easy to hide in and still be irrelevant to conversion.
+The analysis streams the gzip file in chunks, so the 14 million rows never need to fit in memory.
+A quick plumbing run: add --max-rows 1000000 --model-sample 250000 --bins 10.
+Outputs go to adfraud/criteo/results/ (per-bin table and JSON summary) and adfraud/criteo/figures/ (three figures, light and dark).
+ChatGPT designed this test and wrote the first pipeline.
+Claude ran it on a synthetic file with the same schema and a known effect, then revised it before adding it here: 1.
+Each row gets 50 independent Poisson(1) weights, a streaming bootstrap, so every per-bin estimate and every geometry-vs-bias correlation has a standard error and 95% interval.
+The original reported point estimates and p-values from about 20 noisy bins.
+In low-propensity bins only 0.4–1% of offered users are exposed, so per-bin LATE is dominated by noise (in the synthetic test it ranged from −4 to +9 points around a true 3).
+Bins below a 1% first stage are excluded from the geometry test (--min-first-stage).
+The noise in |BIASb| grows as the first stage shrinks, so a naive correlation could appear purely from noise.
+The summary therefore also reports how strongly the geometry correlates with the first stage, as a confound check.
+Covariance over hashed categorical codes has no geometric meaning, so Cb and Mb use f0, f2, f7 and f10 by default (--geometry-features all restores the original).
+Gradient-boosted trees by default (--propensity logistic for the original), and without class reweighting, so predicted propensities stay calibrated.
+Themed light/dark figures with error bars, matching the rest of adfraud/.
+On the synthetic file the pipeline recovers the known exposure effect: 3.31 ± 0.72 points against a true 3.00.
+Binning removes most selection by design.
+If the propensity model captures what drives exposure, naive and LATE estimates agree within each bin, as they do on the synthetic data.
+Per-bin bias then measures selection the model missed.
+The headline attribution bias is the global OBS − LATE, reported separately in the summary.
+With 20 bins, of which perhaps 12–15 pass the first-stage guard, only a strong association will clear its bootstrap interval.
+Fix the bin count and threshold before looking at the data.
+The bootstrap holds the propensity model and bin edges fixed, so intervals slightly understate uncertainty.
+A positive result would say that geometry predicts bias in this feature space, not why.
+Naive attribution is close to the LATE overall and in every bin.
+The geometry-vs-bias correlation's bootstrap interval includes zero, or disappears under a different bin count, threshold or propensity model.
+The association tracks the first stage more closely than the geometry.
+One or two bins drive the result.
+A null result is informative: it would show the covariance-concealment idea does not transfer automatically from adversarial sensor models to advertising selection.
+Diemert, E., Betlei, A., Renaudin, C., Amini, M.-R., Gregoir, T., & Rahier, T.
+Criteo Uplift Prediction Dataset, v2.1, CC BY-NC-SA 4.0.
+firefly1248/criteo-uplift-modeling: public full-file recomputation, used only for the anchor aggregates.
+Identification of causal effects using instrumental variables.
+Journal of the American Statistical Association 91(434), 444–455.
